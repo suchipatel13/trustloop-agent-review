@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="TrustLoop is an independent product concept by Suchi Patel for governed enterprise AI agent actions.">
+  <title>TrustLoop — Governed AI Actions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="TrustLoop home"><span class="brand-mark">T</span><span>TrustLoop</span></a>
+    <div class="meta"><span class="pulse"></span> Interactive concept · Suchi Patel</div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow">ENTERPRISE AGENT CONTROL PLANE</div>
+      <h1>Let agents move fast.<br><span>Keep humans in control.</span></h1>
+      <p>TrustLoop turns autonomous actions into inspectable decisions—with scoped permissions, evidence, risk-aware review, and an audit trail that improves policy over time.</p>
+      <div class="hero-actions">
+        <a class="primary" href="#demo">Run the decision demo</a>
+        <a class="secondary" href="#thesis">Read the product thesis</a>
+      </div>
+      <div class="signal-row" aria-label="Prototype principles">
+        <div><b>01</b><span>Explain before acting</span></div>
+        <div><b>02</b><span>Escalate by risk</span></div>
+        <div><b>03</b><span>Learn from overrides</span></div>
+      </div>
+    </section>
+
+    <section class="demo-wrap" id="demo">
+      <div class="section-heading">
+        <div><span>LIVE SCENARIO</span><h2>Payment exception review</h2></div>
+        <p>A finance agent detects a duplicate vendor payment. Review the evidence, then decide whether it should act.</p>
+      </div>
+
+      <div class="app-shell">
+        <aside class="rail">
+          <div class="rail-title">OPERATIONS</div>
+          <button class="nav active"><span class="nav-icon">◫</span>Review queue<span class="count">3</span></button>
+          <button class="nav"><span class="nav-icon">⌁</span>Active agents</button>
+          <button class="nav"><span class="nav-icon">◇</span>Policies</button>
+          <button class="nav"><span class="nav-icon">≡</span>Audit log</button>
+          <div class="rail-foot"><span class="avatar">SP</span><span><b>Suchi Patel</b><small>Product operator</small></span></div>
+        </aside>
+
+        <section class="workspace">
+          <div class="workspace-top">
+            <div><small>REVIEW ITEM</small><h3>Potential duplicate payment</h3></div>
+            <span class="risk" id="riskBadge">HIGH RISK</span>
+          </div>
+          <div class="progress"><span></span><span></span><span></span><span></span><span></span></div>
+
+          <div class="decision-grid">
+            <div class="case-card">
+              <div class="card-kicker">PROPOSED ACTION</div>
+              <h4>Hold invoice #NV-20481</h4>
+              <p>Pause the $48,200 transfer to North Valley Systems and request confirmation from Accounts Payable.</p>
+              <div class="amount-row"><span>Payment amount</span><strong>$48,200.00</strong></div>
+              <div class="detail-row"><span>Agent</span><b>AP Exception Resolver</b></div>
+              <div class="detail-row"><span>Permission</span><b>HOLD_PAYMENT</b></div>
+              <div class="detail-row"><span>Confidence</span><b>91%</b></div>
+            </div>
+
+            <div class="evidence-card">
+              <div class="card-kicker">EVIDENCE TRACE</div>
+              <button class="evidence open" data-evidence="invoice"><span class="check">✓</span><span><b>Invoice fingerprint match</b><small>Same vendor, amount and PO as payment 7731</small></span><em>98%</em></button>
+              <button class="evidence" data-evidence="timing"><span class="check">✓</span><span><b>Timing anomaly</b><small>Submitted 11 minutes after prior invoice</small></span><em>87%</em></button>
+              <button class="evidence" data-evidence="history"><span class="check muted">—</span><span><b>Vendor history</b><small>No duplicate payments in previous 18 months</small></span><em>42%</em></button>
+              <div class="evidence-detail" id="evidenceDetail"><b>Why this matters</b><p>The normalized invoice content matches an already approved payment across four independent fields. The agent cannot release or cancel funds—only place a temporary hold.</p></div>
+            </div>
+          </div>
+
+          <div class="policy-strip">
+            <div><span>POLICY CHECK</span><b>FIN-AP-07</b></div>
+            <p>Transactions above $25,000 require human approval when duplicate confidence exceeds 80%.</p>
+            <span class="policy-pass">PASSED</span>
+          </div>
+
+          <div class="decision-bar" id="decisionBar">
+            <div><small>YOUR DECISION</small><b>Choose an outcome to complete the audit record.</b></div>
+            <button class="reject" id="rejectBtn">Reject action</button>
+            <button class="approve" id="approveBtn">Approve hold</button>
+          </div>
+          <div class="result" id="result" role="status" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="thesis" id="thesis">
+      <div class="thesis-copy">
+        <span>PRODUCT THESIS</span>
+        <h2>Trust is not a dashboard.<br>It is a decision architecture.</h2>
+        <p>Enterprise teams do not need another feed of AI activity. They need a repeatable way to decide which actions can run, which need review, and which should never be allowed.</p>
+      </div>
+      <div class="architecture">
+        <article><i>1</i><div><h3>Observe</h3><p>Capture the proposed action, evidence, model confidence, and business context.</p></div></article>
+        <article><i>2</i><div><h3>Constrain</h3><p>Evaluate identity, permission scope, policy thresholds, and reversible impact.</p></div></article>
+        <article><i>3</i><div><h3>Decide</h3><p>Auto-execute low risk work; route ambiguous or high-impact actions to the right human.</p></div></article>
+        <article><i>4</i><div><h3>Learn</h3><p>Use approvals, edits, and overrides to improve policy—not to silently expand autonomy.</p></div></article>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <div class="section-heading compact"><div><span>PILOT SCORECARD</span><h2>Measure earned autonomy</h2></div><p>A four-week pilot should prove safety and operating leverage before expanding scope.</p></div>
+      <div class="metric-grid">
+        <article><span>Decision latency</span><strong>−62%</strong><small>Illustrative target</small></article>
+        <article><span>Human override rate</span><strong>&lt; 8%</strong><small>Quality guardrail</small></article>
+        <article><span>Evidence coverage</span><strong>&gt; 95%</strong><small>Traceability target</small></article>
+        <article><span>Repeat exceptions</span><strong>−30%</strong><small>Learning signal</small></article>
+      </div>
+      <p class="disclaimer">Illustrative concept and targets created from public information. Not affiliated with or representative of Sycamore’s product.</p>
+    </section>
+  </main>
+
+  <footer><div><span class="brand-mark small">T</span><b>TrustLoop</b></div><p>Independent product concept by <strong>Suchi Patel</strong> · Built to start a product conversation.</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
